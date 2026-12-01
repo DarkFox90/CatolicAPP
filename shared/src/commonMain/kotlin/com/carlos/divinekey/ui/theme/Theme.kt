@@ -15,7 +15,7 @@ private val FallbackDarkColorScheme = darkColorScheme(
 )
 
 @Composable
-fun DivineKeyTheme(content: @Composable () -> Unit) {
+fun CatolicAppTheme(content: @Composable () -> Unit) {
     // La app es siempre oscura: nunca consultamos el modo del sistema
     val colorScheme = platformDarkColorScheme() ?: FallbackDarkColorScheme
     MaterialTheme(colorScheme = colorScheme, content = content)

@@ -15,11 +15,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.carlos.divinekey.ui.theme.DivineKeyTheme
+import com.carlos.divinekey.ui.theme.CatolicAppTheme
 
 @Composable
 fun App() {
-    DivineKeyTheme {
+    CatolicAppTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(24.dp),
