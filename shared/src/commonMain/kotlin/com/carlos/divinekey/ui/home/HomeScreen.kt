@@ -21,6 +21,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.carlos.divinekey.domain.model.Verse
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 
 @Composable
 fun HomeScreen(
@@ -45,23 +50,17 @@ fun HomeScreen(
 @Composable
 private fun VerseContent(verse: Verse, onEvent: (HomeEvent) -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(24.dp)) {
-                Text(
-                    text = "“${verse.text}”",
-                    style = MaterialTheme.typography.headlineSmall,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = "— ${verse.reference}",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
+        AnimatedContent(
+            targetState = verse,
+            transitionSpec = {
+                // Primero se desvanece el actual y luego aparece el nuevo
+                fadeIn(tween(durationMillis = 300, delayMillis = 200)) togetherWith
+                        fadeOut(tween(durationMillis = 200))
+            },
+            contentKey = { it.id },
+            label = "verse"
+        ) { currentVerse ->
+            VerseCard(currentVerse)
         }
         Spacer(Modifier.height(24.dp))
         Row(
@@ -74,6 +73,28 @@ private fun VerseContent(verse: Verse, onEvent: (HomeEvent) -> Unit) {
             Button(onClick = { onEvent(HomeEvent.Next) }) {
                 Text("Siguiente")
             }
+        }
+    }
+}
+
+@Composable
+private fun VerseCard(verse: Verse) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(24.dp)) {
+            Text(
+                text = "“${verse.text}”",
+                style = MaterialTheme.typography.headlineSmall,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = "— ${verse.reference}",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.End,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
