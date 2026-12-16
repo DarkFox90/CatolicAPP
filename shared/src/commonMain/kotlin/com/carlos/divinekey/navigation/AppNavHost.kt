@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.carlos.divinekey.ui.components.PlaceholderScreen
+import com.carlos.divinekey.ui.home.HomeRoute
 
 @Composable
 fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
@@ -15,7 +16,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
         modifier = modifier
     ) {
         // composable<T>: el tipo del destino reemplaza a las rutas en String
-        composable<Destination.Home> { PlaceholderScreen("Inicio") }
+        composable<Destination.Home> { HomeRoute() }
         composable<Destination.Personajes> { PlaceholderScreen("Personajes") }
         composable<Destination.Sacramentos> { PlaceholderScreen("Sacramentos") }
         composable<Destination.Historias> { PlaceholderScreen("Historias") }
