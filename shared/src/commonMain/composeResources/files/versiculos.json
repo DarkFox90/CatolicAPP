@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "libro": "Eclesiástico",
+    "capitulo": 3,
+    "versiculos": "17-20",
+    "texto": "Hijo mío, realiza tus obras con modestia y serás amado por los que agradan a Dios. Cuánto más grande seas, más humilde debes ser, y así obtendrás el favor del Señor, porque el poder del Señor es grande y él es glorificado por los humildes."
+  },
+  {
+    "id": 2,
+    "libro": "Lucas",
+    "capitulo": 6,
+    "versiculos": "21",
+    "texto": "¡Felices ustedes, los que ahora lloran, porque reirán!"
+  },
+  {
+    "id": 3,
+    "libro": "Juan",
+    "capitulo": 3,
+    "versiculos": "16",
+    "texto": "Porque Dios amó tanto al mundo, que entregó a su Hijo único para que todo el que cree en él no muera, sino que tenga Vida eterna."
+  },
+  {
+    "id": 4,
+    "libro": "Lucas",
+    "capitulo": 17,
+    "versiculos": "19",
+    "texto": "Levántate y vete, tu fe te ha salvado."
+  },
+  {
+    "id": 5,
+    "libro": "Juan",
+    "capitulo": 6,
+    "versiculos": "35",
+    "texto": "Yo soy el pan de Vida. El que viene a mí jamás tendrá hambre; el que cree en mí jamás tendrá sed."
+  }
+]
